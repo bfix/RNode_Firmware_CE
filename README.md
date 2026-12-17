@@ -1,3 +1,22 @@
+# Note
+
+This is a fork from https://github.com/liberatedsystems/RNode_Firmware_CE/ to
+allow me to fit the firmware to my own needs:
+
+- **fully boot-up the firmware even if no USB host is connected**
+
+  I want to run a node on its own power supply (LiPo battery) and act as a TNC
+  over BLE, but the original setup code got stuck in an endless loop if no USB
+  host is connected.
+
+  *Changes*:
+
+  1. Added `firmware-xiao_s3-nousb` build target with an additional build
+  flag `NO_USB_HOST`.
+  2. Wrapped the `while (!Serial);` loop (`setup()` in `RNode_Firmware_CE.ino`)
+  in a `#ifndef NO_HOST_USB`.
+
+
 # RNode Firmware - Community Edition
 
 This is the community maintained fork of the open firmware which powers RNode devices. It has been created to continue to expand development and support for more hardware devices, as the upstream repository is no longer accepting PRs for new hardware support. The original repository by Mark Qvist can be found [here](https://github.com/markqvist/RNode_Firmware).
